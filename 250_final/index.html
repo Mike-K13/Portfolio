@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Choose Your Character</title>
+	<meta charset="UTF-8">
+	<link href="css/index.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&display=swap" rel="stylesheet">
+</head>
+
+	<body>
+
+		<button onclick="document.getElementById('audio').play()">Play Music</button>
+		<audio id="audio" autoplay loop>
+		<source src="choose-character-made-with-Voicemod.mp3" type="audio/mp3">
+		</audio>
+		
+		<div id="container">
+		   
+			<div id="image">
+				<h1 id="name">Barry</h1>
+				<img id="img" src="bee.png" alt="">
+			</div>
+			
+			<div id="controls">
+				<button id="bee" onclick="Change('bee')">Barry Benson</button>
+				<button id="queen" onclick="Change('queen')">Lightning McQueen</button>
+				<button id="shrek" onclick="Change('shrek')">Shrek</button>
+			</div>
+		
+				<button id="submitBtn" onclick="submitCharacter()" disabled>Submit</button>
+			
+			<div id="per">
+			<label for="person">Enter First Name:</label><br>
+			<input type="text" id="person" name="person"><br>
+			</div>
+			
+		</div>
+			
+	</body>
+	<script>
+		function Change(character) {
+			switch(character) {
+				case "bee":
+					document.getElementById("img").src = "bee.png";
+					document.getElementById("name").innerHTML = "Barry";
+					break;
+				case "queen":
+					document.getElementById("img").src = "queen.png";
+					document.getElementById("name").innerHTML = "Queen";
+					break;
+				case "shrek":
+					document.getElementById("img").src = "shrek.png";
+					document.getElementById("name").innerHTML = "Shrek";
+					break;
+			}
+			
+			document.getElementById("submitBtn").disabled = false;
+            // Store the selected character in a variable
+            window.selectedImage = (character === "bee") ? "bee.png" : (character === "queen" ? "queen.png" : "shrek.png");
+		}
+			
+		function submitCharacter() {
+			var personName = document.getElementById('person').value;
+			// Redirect to the next page with the selected character as a query parameter
+            window.location.href = "game.html?image=" + encodeURIComponent(window.selectedImage) + "&name=" + encodeURIComponent(personName);
+        }
+ 
+	</script>
+
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Game</title>
+	<html lang="en">
+	<meta charset="UTF-8">
+	<link href="css/game.css" rel="stylesheet">
+</head>
+
+	<body>
+		<div id="music">
+			<button onclick="document.getElementById('audio').play()">Play Music</button>
+			<audio id="audio" autoplay loop>
+			<source src="super-smash-bros-brawl-menu-1-made-with-Voicemod.mp3" type="audio/mp3">
+			</audio>
+		</div>
+		
+		<div id="materials">
+			<button onclick="generateRandomImage('rock')">
+				<img src="rock.png" alt="Icon">
+			</button>
+			<button onclick="generateRandomImage('paper')">
+				<img src="paper.png" alt="Icon">
+			</button>
+			<button onclick="generateRandomImage('scissor')">
+				<img src="scissor.png" alt="Icon">
+			</button>
+			
+			<div id="vs">
+			<img src="vs.png" alt="Icon">
+			</div>
+			
+			<div id="selectedCharacterImage">
+			</div>	
+			
+			<div id="random-image">
+			</div>
+			
+			<div id="selected-image">
+			</div>
+			
+		</div>
+		
+		<div id="result">
+		</div>
+		
+		<div id="streak" >
+			Current Streak: 0 wins in a row
+		</div>
+		
+		<div id="losses">
+			Lives left: 3 out of 3
+		</div>
+
+		<div id="game-over" >
+		</div>
+		
+		<div id="reset-container">
+        <button onclick="resetGame()">Reset Game</button>
+		</div>
+		
+		<div id="yourName">
+		</div>
+
+	</body>
+	
+	<script>
+		
+		let winStreak = 0;  
+		let lives = 3;
+        let gameOver = false; 
+	
+		function generateRandomImage(choice) {
+            if (gameOver) {
+                return;  
+            }
+			
+            const images = ['rock', 'paper', 'scissor'];
+			
+			const selectedImageDiv = document.getElementById('selected-image');
+            selectedImageDiv.innerHTML = `<img src="${choice}.png" alt="${choice}" width="100" height="100">`;
+
+            // Generate a random image from the list
+            const randomImage = images[Math.floor(Math.random() * images.length)];
+            // Update the displayed random image
+            const randomImageDiv = document.getElementById('random-image');
+            randomImageDiv.innerHTML = `<img src="${randomImage}.png" alt="Random Image" width="100" height="100">`;
+        
+			const result = results(choice, randomImage);
+			const resultDiv = document.getElementById('result');
+			resultDiv.innerHTML = result;
+			
+			const streakDiv = document.getElementById('streak');
+            streakDiv.innerHTML = `Current Streak: ${winStreak} wins in a row`;
+			
+			const livesDiv = document.getElementById('losses');
+			livesDiv.innerHTML = `Lives left: ${lives} out of 6`;
+	
+			if (gameOver) {
+                const gameOverDiv = document.getElementById('game-over');
+                gameOverDiv.innerHTML = "Game Over! You lost.";
+            }
+		}
+ 
+		function results(choice, randomImage) {
+			if (choice === randomImage) {
+				return "Its a tie";
+			}
+			 if (
+                (choice === 'rock' && randomImage === 'scissor') ||
+                (choice === 'scissor' && randomImage === 'paper') ||
+                (choice === 'paper' && randomImage === 'rock')
+            ) {
+				winStreak++;
+				updateNameGlow(winStreak); 
+                return "You win!";
+            } else {
+				lives--;  
+				if (lives <= 0) {
+					gameOver = true;
+				}
+                return "Computer wins!";
+            }
+        }
+		
+		function updateNameGlow(winStreak) {
+			const yourNameDiv = document.getElementById('yourName');
+			
+			if (winStreak >= 20) {
+				yourNameDiv.style.textShadow = "0 0 50px yellow, 0 0 50px yellow, 0 0 50px yellow";
+			} else if (winStreak >= 10) {
+				yourNameDiv.style.textShadow = "0 0 30px gold, 0 0 40px gold, 0 0 50px gold";
+			} else if (winStreak >= 8) {
+				yourNameDiv.style.textShadow = "0 0 20px red, 0 0 30px red, 0 0 40px red";
+			} else if (winStreak >= 5) {
+				yourNameDiv.style.textShadow = "0 0 10px blue, 0 0 20px blue, 0 0 30px blue";
+			} else if (winStreak >= 3) {
+				yourNameDiv.style.textShadow = "0 0 5px green, 0 0 10px green";
+			} else {
+				yourNameDiv.style.textShadow = "none";  
+			}
+		}
+		
+		
+		const urlParams = new URLSearchParams(window.location.search);
+        const image = urlParams.get('image'); 
+		const name = urlParams.get('name');
+		
+		console.log("Image parameter received: " + image); 
+		console.log("Image parameter received: " + name)
+
+        // Function to display the selected character image
+        function displayCharacterImage(image, name) {
+            const selectedCharacterDiv = document.getElementById('selectedCharacterImage');
+			const yourNameDiv = document.getElementById('yourName');
+			
+            
+            
+            if (image && name) {
+                selectedCharacterDiv.innerHTML = `<img src="${image}" alt="Selected Character">`;
+				yourNameDiv.innerHTML = `<p>Character: ${name}</p>`;  
+            } else {
+                selectedCharacterDiv.innerHTML = `<p>No character selected.</p>`;
+				yourNameDiv.innerHTML = `<p>No name entered.</p>`;
+            }
+        }
+
+        
+        displayCharacterImage(image, name);
+		
+		function resetGame() {
+			location.reload();  // Reload the page, which resets all elements and variables
+		}
+ 
+	</script>
+</html>

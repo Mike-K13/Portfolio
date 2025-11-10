@@ -1,0 +1,101 @@
+
+body {
+	background-color: grey;
+}
+
+#container {
+    width: 700px;
+    height: 600px;
+    margin: 10px auto;
+	background-color: black;
+	background: url(background.png);
+	background-size: 150px 150px;
+	border: 10px solid black;
+	border-radius: 20px; 
+	text-align: center;
+}
+
+#image {
+	height: 88%;
+	width: 100%;
+	overflow: hidden;
+	position: relative;
+}
+
+img { 
+	margin-top: 50px;
+	height: auto;
+	max-width: 550px
+}
+
+#name {
+	position: absolute;
+	z-index: 999;
+	font-size: 60pt;
+	font-family: 'Arial', sans-serif;
+	left: 35%;
+	bottom: 0%;
+	color: white;
+	font-weight: bold;
+	-webkit-text-stroke: 3px black;
+}
+
+#controls button{
+	position: relative;
+	display: inline-block;
+	padding: 15px 15px;
+	font-size: 25px;
+	color: white;
+	font-family: sans-serif;
+	font-weight: bold;
+	border-radius: 10px;
+}
+
+#controls button:hover{
+	color: black;
+	font-size: 28px
+}
+	
+#bee {
+	background-image: linear-gradient(yellow, black);
+}
+	
+	
+#queen {
+	background-image: linear-gradient(red, coral);
+}
+
+#shrek { 
+	background-image: linear-gradient(green, lime);
+}
+
+#submitBtn {
+	position: relative;
+	top: -145px;
+	left: 600px;
+	padding: 15px 15px;
+	font-size: 25px;
+	color: white;
+	font-family: sans-serif;
+	font-weight: bold;
+	border-radius: 10px;
+}
+
+#per {
+	position: relative;
+	top: -500px;
+	left: -600px;
+	font-family: 'Jaro', sans-serif;
+	font-size: 40pt;
+	font-weight: bold;
+	display: inline-block;
+}
+	
+body {
+	overflow: hidden;
+}
+
+#submitBtn:hover{
+	color: black;
+	font-size: 28px
+	

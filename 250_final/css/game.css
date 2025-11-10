@@ -1,0 +1,161 @@
+#materials  {
+    text-align: center; 
+	padding-top: 100px;
+	
+}
+
+#materials button, #vs, #selectedCharacterImage{
+    display: inline-block;  
+    vertical-align: middle;
+    margin: 0 50px;         
+
+}
+
+
+#materials button {
+    width: 125px; 
+    height: 125px; 
+	margin: 20px;
+    padding: 0; 
+    border: none; 
+    background-color: transparent; 
+	
+}
+
+#materials button img {
+    width: 100%; 
+    height: 100%; 
+
+    object-fit: contain; 
+	transform: translateX(-100vh);
+	animation: moveRight 1s ease-out forwards;
+	animation-delay: 2s;
+}
+
+@keyframes moveRight {
+    0% {transform: translateX(-100vh);}
+    100% {transform: translateX(0);}
+}
+
+
+
+#vs img {
+	position: relative;
+	width: 150px;
+	height: 150px;
+	left: 20px;
+	animation: gloweffect 3s infinite, fallIntoPosition 1s ease-out forwards ;
+}
+
+
+@keyframes gloweffect{
+	0%, 100% {filter: drop-shadow(0 0 0.35rem rgb(0,0,255));}
+	25% {filter: drop-shadow(0 0 0.35rem rgb(0,255,0));}
+	50% {filter: drop-shadow(0 0 0.35rem rgb(255,0,0));}
+}
+
+@keyframes fallIntoPosition {
+    0% {transform: translateY(-100vh);}
+    100% {transform: translateY(0);}
+}
+
+
+#random-image img{                  
+    position: relative;
+    top: -20px;
+    right: -400px;              
+    width: 100px;                   
+    height: 100px;  
+}	
+
+
+
+#selected-image img{                
+    position: relative;
+    top: -125px;   
+    left: -360px;  
+    width: 100px;
+    height: 100px;
+}
+
+
+#selectedCharacterImage img {
+    position: relative;
+	transform: translateX(100vh);
+	top: -45px;
+	width: 400px; 
+    height: auto; 
+    max-width: 100%; 
+	animation: moveLeft 1s ease-out forwards;
+	animation-delay: 2s;
+	padding-bottom: 0;
+}
+
+@keyframes moveLeft {
+    0% {transform: translateX(100vh);}
+    100% {transform: translateX(0);}
+}
+
+#result, #game-over {
+	position: relative;
+	top: -220px;
+	left: 30px;
+	font-family: Comic Sans, sans-serif;
+	font-size: 30pt;
+	text-align: center;
+	color: #EE4B2B;
+	font-weight: bold;
+}
+
+
+body {
+	background-image: url(indexBack.png);
+	background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+	background-attachment: fixed;
+	overflow: hidden;
+}
+
+#streak, #yourName {
+    position: absolute; 
+    top: 0;            
+    left: 0;            
+	margin: 15px;
+	color: white;
+}
+
+#streak {
+	font-size: 24px;
+    font-weight: bold;
+}
+
+#yourName p {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    transition: text-shadow 0.3s ease; 
+}
+
+
+#reset-container {
+	position: absolute;
+    bottom: 0;
+    left: 0;
+    margin: 10px;
+}
+	
+
+#losses {
+	position: relative;
+	top: -545px;
+	font-size: 20Pt;
+	color: white;
+}
+
+#music button {
+	position: relative;
+	top: 650px;
+	left: 1435px;
+} 
